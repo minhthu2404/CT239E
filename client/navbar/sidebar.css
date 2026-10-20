@@ -152,11 +152,17 @@
     color: #6e6ee1;
 }
 
-#close-chat {
+.chat-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+#clear-chat, #close-chat {
     color: #6e6ee1;
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     cursor: pointer;
     line-height: 1;
     padding: 0;
@@ -165,7 +171,11 @@
     height: auto;
 }
 
-#close-chat:hover {
+#close-chat {
+    font-size: 1.5rem;
+}
+
+#clear-chat:hover, #close-chat:hover {
     color: #4242d4;
     background: none;
 }

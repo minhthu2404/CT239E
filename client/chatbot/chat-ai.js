@@ -2,6 +2,7 @@
 const chatButton = document.getElementById('chat-button');
 const chatWindow = document.getElementById('chat-window');
 const closeChatBtn = document.getElementById('close-chat');
+const clearChatBtn = document.getElementById('clear-chat');
 const chatForm = document.getElementById('chat-form');
 const chatInput = document.getElementById('chat-input');
 const chatMessages = document.getElementById('chat-messages');
@@ -13,12 +14,12 @@ function saveChatHistory() {
 }
 
 //Bật/Tắt cửa sổ chat
-function toggleChat () {
+function toggleChat() {
     chatWindow.classList.toggle('hidden');
-    
+
     localStorage.setItem('chatWindowOpen', !chatWindow.classList.contains('hidden'));
 
-    if (!chatWindow.classList.contains('hidden')){
+    if (!chatWindow.classList.contains('hidden')) {
         chatInput.focus();
     }
 }
@@ -31,8 +32,16 @@ if (chatWindow && localStorage.getItem('chatWindowOpen') === 'true') {
 chatButton.addEventListener('click', toggleChat);
 closeChatBtn.addEventListener('click', toggleChat);
 
+if (clearChatBtn) {
+    clearChatBtn.addEventListener('click', () => {
+        chatHistory = [];
+        saveChatHistory();
+        chatMessages.innerHTML = '<div class="message bot">Chào bạn! Hôm nay tôi có thể giúp gì cho bạn?</div>';
+    });
+}
+
 //Thêm tin nhắn chat
-function appendMessage (text, sender, save = true) {
+function appendMessage(text, sender, save = true) {
     const msgDiv = document.createElement('div');
     msgDiv.className = `message ${sender}`;
     msgDiv.textContent = text;
@@ -56,7 +65,7 @@ if (chatMessages) {
 }
 
 //Xử lý nút submit chat
-chatForm.addEventListener ('submit', async (e) => {
+chatForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const prompt = chatInput.value.trim();
     if (!prompt) return;
@@ -82,21 +91,21 @@ chatForm.addEventListener ('submit', async (e) => {
         });
         const data = await response.json();
 
-            //Loại bỏ hiệu ứng loading...
-            chatMessages.removeChild(loadingDiv);
+        //Loại bỏ hiệu ứng loading...
+        chatMessages.removeChild(loadingDiv);
 
-            if (response.ok) {
-                const botText = data.response || data.content || (data.message && data.message.content) || JSON.stringify(data);
-                appendMessage(botText, 'bot');
-            } else {
-                appendMessage('Error: ' + (data.message || 'Something went wrong'), 'error');
-            }
-        } catch (error) {
-            chatMessages.removeChild(loadingDiv);
-            appendMessage('Network error. Please try again.', 'error');
-            console.error(error);
-        } finally {
-            chatInput.disabled = false;
-            chatInput.focus();
+        if (response.ok) {
+            const botText = data.response || data.content || (data.message && data.message.content) || JSON.stringify(data);
+            appendMessage(botText, 'bot');
+        } else {
+            appendMessage('Error: ' + (data.message || 'Something went wrong'), 'error');
+        }
+    } catch (error) {
+        chatMessages.removeChild(loadingDiv);
+        appendMessage('Network error. Please try again.', 'error');
+        console.error(error);
+    } finally {
+        chatInput.disabled = false;
+        chatInput.focus();
     }
 });
