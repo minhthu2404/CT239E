@@ -52,7 +52,7 @@ async function loadBudgetData() {
   try {
     // Fetch budgets
     const budgetsRes = await fetch(
-      `http://localhost:3000/api/budgets?username=${user.username}&month=${monthStr}`,
+      `/api/budgets?username=${user.username}&month=${monthStr}`,
     );
     if (budgetsRes.ok) {
       currentBudgets = await budgetsRes.json();
@@ -60,7 +60,7 @@ async function loadBudgetData() {
 
     // Fetch all transactions and filter for current month
     const transRes = await fetch(
-      `http://localhost:3000/api/transactions?username=${user.username}`,
+      `/api/transactions?username=${user.username}`,
     );
     if (transRes.ok) {
       const allTransactions = await transRes.json();
@@ -230,7 +230,7 @@ confirmDeleteBtn.onclick = async function () {
 
   try {
     const res = await fetch(
-      `http://localhost:3000/api/budgets?username=${user.username}&category=${categoryValue}&month=${monthStr}`,
+      `/api/budgets?username=${user.username}&category=${categoryValue}&month=${monthStr}`,
       { method: "DELETE" },
     );
 
@@ -272,7 +272,7 @@ budgetForm.addEventListener("submit", async function (e) {
   const monthStr = getCurrentMonthStr();
 
   try {
-    const res = await fetch("http://localhost:3000/api/budgets", {
+    const res = await fetch("/api/budgets", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

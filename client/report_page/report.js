@@ -46,7 +46,7 @@ async function loadReportData() {
             return;
         }
 
-        const response = await fetch(`http://localhost:3000/api/transactions?username=${user.username}`);
+        const response = await fetch(`/api/transactions?username=${user.username}`);
         if (!response.ok) throw new Error('Không thể tải giao dịch');
         allTransactions = await response.json();
 

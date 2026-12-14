@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const localUser = JSON.parse(localStorage.getItem('user'));
     //Hiển thị tên đăng nhập trên trang 
     if (localUser && localUser.username) {
-        fetch(`http://localhost:3000/api/user/${localUser.username}`)
+        fetch(`/api/user/${localUser.username}`)
             .then(res => {
                 if (!res.ok) throw new Error('User check failed');
                 return res.json();
@@ -33,7 +33,7 @@ async function loadOverviewData() {
         const user = JSON.parse(localStorage.getItem('user'));
         if (!user || !user.username) return; // Should handle not logged in better, but for now just return
 
-        const response = await fetch(`http://localhost:3000/api/transactions?username=${user.username}`);
+        const response = await fetch(`/api/transactions?username=${user.username}`);
         if (!response.ok) {
             throw new Error('Network response was not ok');
         }
@@ -286,7 +286,7 @@ async function loadTransactions(limit = null) {
     try{
         const user = JSON.parse(localStorage.getItem('user'));
         if (!user || !user.username) return;
-        const response = await fetch(`http://localhost:3000/api/transactions?username=${user.username}`);
+        const response = await fetch(`/api/transactions?username=${user.username}`);
         if (!response.ok) throw new Error('Failed to load transactions');
         const transactions = await response.json();
         const list = document.getElementById('history-list');

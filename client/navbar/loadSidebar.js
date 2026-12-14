@@ -19,7 +19,7 @@ fetch("../navbar/sidebar.html")
     // Cập nhật thông tin người dùng 
     const localUser = JSON.parse(localStorage.getItem('user'));
     if (localUser && localUser.username) {
-      fetch(`http://localhost:3000/api/user/${localUser.username}`)
+      fetch(`/api/user/${localUser.username}`)
         .then(res => res.json())
         .then(user => {
           const sidebarUsername = document.querySelector('.sidebar .user .username span');

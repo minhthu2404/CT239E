@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "outputDirectory": "client",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/",
+      "destination": "/welcome_page/welcome_spendwise.html"
+    }
+  ]
+}

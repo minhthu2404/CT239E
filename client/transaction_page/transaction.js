@@ -59,7 +59,7 @@ cancelDeleteBtn.onclick = function () {
 confirmDeleteBtn.onclick = function () {
     if (!currentDeleteId) return;
 
-    fetch(`http://localhost:3000/api/transactions/${currentDeleteId}`, {
+    fetch(`/api/transactions/${currentDeleteId}`, {
         method: 'DELETE'
     })
         .then(response => response.json())
@@ -187,8 +187,8 @@ transactionForm.addEventListener('submit', function (e) {
     };
 
     const url = editTransactionId
-        ? `http://localhost:3000/api/transactions/${editTransactionId}`
-        : 'http://localhost:3000/api/transactions';
+        ? `/api/transactions/${editTransactionId}`
+        : '/api/transactions';
     const method = editTransactionId ? 'PUT' : 'POST';
 
     fetch(url, {
@@ -234,7 +234,7 @@ async function loadTransactions() {
         const categoryFilter = document.getElementById('search-category') ? document.getElementById('search-category').value : '';
         const noteFilter = document.getElementById('search-note') ? document.getElementById('search-note').value : '';
 
-        let url = `http://localhost:3000/api/transactions?username=${user.username}`;
+        let url = `/api/transactions?username=${user.username}`;
         if (dateFilter) url += `&date=${encodeURIComponent(dateFilter)}`;
         if (categoryFilter) url += `&category=${encodeURIComponent(categoryFilter)}`;
         if (noteFilter) url += `&note=${encodeURIComponent(noteFilter)}`;
@@ -507,7 +507,7 @@ async function parseWithAI() {
     aiError.classList.add('hidden');
 
     try {
-        const response = await fetch('http://localhost:3000/api/ai/parse-transaction-note', {
+        const response = await fetch('/api/ai/parse-transaction-note', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ note })

@@ -144,7 +144,7 @@ loginForm.addEventListener('submit', function (e) {
     const isRequiredValid = checkRequired([username, passWord]);
     if (isRequiredValid) {
         //API call
-        fetch('http://localhost:3000/api/login', {
+        fetch('/api/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username: username.value, password: passWord.value })
@@ -182,7 +182,7 @@ registerForm.addEventListener('submit', function (e) {
     valid = checkPwdMatch(password, confirmpwd) && valid;
     if (valid) {
         //API call
-        fetch('http://localhost:3000/api/register', {
+        fetch('/api/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username: username.value, email: email.value, password: password.value })
