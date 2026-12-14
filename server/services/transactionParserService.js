@@ -72,9 +72,15 @@ Output:
         { role: 'user', content: userPrompt }
     ]);
 
+    const cleaned = String(raw || '')
+        .trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+
     let parsed;
     try {
-        parsed = JSON.parse(raw);
+        parsed = JSON.parse(cleaned);
     } catch (error) {
         throw new Error(`AI trả về không phải JSON hợp lệ: ${raw}`);
     }
