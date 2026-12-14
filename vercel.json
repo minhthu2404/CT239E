@@ -1,14 +1,21 @@
 {
   "version": 2,
-  "outputDirectory": "client",
-  "rewrites": [
+  "builds": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
-    },
+      "src": "index.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "client/**",
+          "server/**"
+        ]
+      }
+    }
+  ],
+  "routes": [
     {
-      "source": "/",
-      "destination": "/welcome_page/welcome_spendwise.html"
+      "src": "/(.*)",
+      "dest": "/index.js"
     }
   ]
 }

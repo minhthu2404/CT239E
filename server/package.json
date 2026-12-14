@@ -2,9 +2,9 @@
   "name": "spendwise",
   "version": "1.0.0",
   "description": "SpendWise personal finance web app",
-  "main": "server/server.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node server/server.js"
+    "start": "node index.js"
   },
   "dependencies": {
     "body-parser": "^1.20.2",
